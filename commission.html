@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><title>Hans Flanna — Commission</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a090c">
+<script defer src="./telegram.js"></script>
+<script src="./vendor/react.min.js"></script>
+<script src="./vendor/react-dom.min.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./brief.css"><script defer src="./brief.js"></script></head>
+<body>
+<x-dc>
+<helmet>
+<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push({m:e.message,f:e.filename,l:e.lineno,c:e.colno,s:e.error&&e.error.stack,tag:e.target&&e.target.tagName,src:e.target&&(e.target.src||e.target.href||e.target.currentSrc)});},true);window.addEventListener('unhandledrejection',function(e){window.__errs.push({rej:String(e.reason),s:e.reason&&e.reason.stack});});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:#0a090c; }
+  ::selection{ background:#9b2c2c; color:#0a090c; }
+  @keyframes stormA{ 0%,100%{ opacity:.55; transform:translate(-4%,2%) scale(1.05);} 18%{ opacity:.9;} 22%{ opacity:.35;} 50%{ opacity:.75; transform:translate(3%,-3%) scale(1.15);} 70%{ opacity:.45;} }
+  @keyframes stormB{ 0%,100%{ opacity:.4; transform:translate(5%,-2%) scale(1.1);} 30%{ opacity:.75;} 34%{ opacity:.25;} 60%{ opacity:.6; transform:translate(-4%,3%) scale(1);} 82%{ opacity:.8;} }
+  @keyframes marq{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  @keyframes grain{ 0%,100%{ transform:translate(0,0);} 20%{ transform:translate(-3%,2%);} 40%{ transform:translate(2%,-4%);} 60%{ transform:translate(-2%,3%);} 80%{ transform:translate(3%,-2%);} }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+  @keyframes pagein{ from{ transform:translateY(24px);} to{ transform:translateY(0);} }
+  a{ color:inherit; text-decoration:none; }
+
+  .site-nav-links { display:flex; gap:clamp(16px,3vw,40px); }
+  .site-nav-links button { background:none; border:0; padding:0; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; transition:opacity .3s ease,color .3s ease; }
+  .site-nav-links button:focus-visible,
+  .commission :is(a,button,summary,input,select,textarea):focus-visible { outline:2px solid #7fc4d2; outline-offset:4px; }
+  .commission { --commission-surface:#0a090c; --ink:#e9e6ea; --muted:#bdb8c2; --line:#302b34; --cyan:#7fc4d2; --mono:'Space Mono',monospace; --display:'Syne',sans-serif; color:var(--ink); min-width:0; min-height:100vh; padding:clamp(110px,16vh,170px) clamp(20px,5vw,64px) 0; background:var(--commission-surface); }
+  .commission-view { animation:pagein .6s ease both; }
+  .commission [hidden] { display:none !important; }
+  .commission-inner { max-width:1400px; margin:0 auto; }
+  .commission-index-header { display:grid; justify-items:start; align-content:start; gap:12px; margin-bottom:clamp(40px,6vw,72px); }
+  .commission-legend { font:400 11px/1.45 var(--mono); letter-spacing:.13em; text-transform:uppercase; color:#d68a8a; }
+  .commission h2,.commission h3 { font-family:var(--display); letter-spacing:-.02em; }
+  .commission h2 { font-size:clamp(28px,4vw,54px); line-height:.98; }
+  .commission .commission-index-title { font-weight:800; font-size:clamp(36px,7vw,96px); line-height:.9; }
+  /* Match the Work reveal even when the first viewport sweep runs before paint. */
+  @keyframes commission-reveal { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+  .commission [data-reveal] { opacity:0; }
+  .commission [data-reveal][data-shown] { animation:commission-reveal .9s ease var(--reveal-delay,0s) both; }
+  .commission-index-header [lang="en"] + span { --reveal-delay:.08s; }
+  .commission h3 { font-size:clamp(19px,2.4vw,30px); line-height:1.1; }
+  .commission p { line-height:1.58; color:var(--muted); }
+  .commission-order-header p { margin-top:16px; max-width:630px; }
+  .commission-back { display:inline-flex; align-items:center; gap:12px; min-height:44px; margin-bottom:12px; padding:0; border:0; background:none; color:var(--cyan); font:400 11px var(--mono); letter-spacing:.1em; cursor:pointer; }
+  .commission-back:hover { text-decoration:underline; text-underline-offset:5px; }
+  .commission fieldset { min-width:0; border:0; }
+  .commission legend { padding:0; margin-bottom:15px; }
+  .commission-banner { position:relative; isolation:isolate; overflow:hidden; display:grid; align-items:center; width:100%; min-height:clamp(310px,34vw,460px); padding:clamp(26px,4.2vw,60px); border:1px solid transparent; border-radius:2px;
+    background:linear-gradient(#111216,var(--commission-surface)) padding-box,
+      linear-gradient(180deg,#5b4b42,rgba(70,60,53,.72) 42%,transparent 94%) border-box; color:#f5eee4; text-align:left; cursor:pointer; }
+  .commission-banner::before { content:""; position:absolute; inset:0; z-index:-2; background:linear-gradient(to bottom,transparent 58%,rgba(10,9,12,.48) 83%,var(--commission-surface)),
+      linear-gradient(90deg,rgba(11,12,15,.78),rgba(11,12,15,.45) 38%,transparent 65%); }
+  .commission-banner-content { position:relative; z-index:1; display:grid; justify-items:start; gap:clamp(12px,1.6vw,24px); width:54%; }
+  .commission-banner-title { font:700 clamp(30px,3.55vw,54px)/1.08 var(--display); letter-spacing:-.035em; text-wrap:balance; }
+  .commission-banner-action { display:inline-flex; align-items:center; gap:14px; min-height:44px; color:#ead4b0; font:500 15px/1.2 'Space Grotesk','Segoe UI',sans-serif; }
+  .commission-banner-arrow { display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(234,212,176,.45); border-radius:50%; font:400 15px/1 var(--mono); transition:transform .22s ease, border-color .22s ease; }
+  .commission-banner:focus-visible .commission-banner-action { text-decoration:underline; text-underline-offset:4px; }
+  @media(hover:hover) {
+    .commission-banner:hover .commission-banner-arrow { transform:translate(2px,-2px); border-color:currentColor; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .commission-banner .commission-banner-arrow { transition:none; transform:none; }
+  }
+  .commission-consent .terms-trigger { display:inline; border:0; padding:0; color:inherit; background:transparent; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .commission .commission-rules[popover] { position:fixed; inset:0; margin:auto; width:min(700px,92vw); height:fit-content; max-height:80vh; overflow:auto; padding:clamp(20px,4vw,40px); border:1px solid var(--line); background:#141117; color:var(--ink); }
+  .commission-rules[popover]::backdrop { background:rgba(8,7,10,.8); }
+  .commission .commission-rules[popover] [data-reveal] { opacity:1 !important; transform:none !important; animation:none !important; }
+  .commission-rules-close { float:right; width:40px; height:40px; color:inherit; background:transparent; border:1px solid var(--line); cursor:pointer; font-size:22px; }
+  .commission-application { max-width:860px; }
+  .commission-application h2 { margin-bottom:24px; }
+  .commission-application button:not(.commission-back) { display:flex; justify-content:space-between; gap:16px; width:100%; padding:20px 0; border:0; border-bottom:1px solid var(--line); text-align:left; background:transparent; color:var(--ink); font:600 clamp(17px,2vw,24px)/1.25 var(--display); cursor:pointer; }
+  .commission-application button:not(.commission-back):hover { color:var(--cyan); }
+
+
+  @media(max-width:620px) {
+    .work-grid .work-category { display:none; }
+
+  }
+  .commission-preview:hover { border-color:#d68a8a; }
+  .commission-preview:hover img { transform:scale(1.04); }
+  .commission-preview { position:relative; display:block; overflow:hidden; width:100%; aspect-ratio:2; padding:0; border:1px solid var(--line); background:#08070a; color:inherit; cursor:zoom-in; }
+  .commission-preview img { width:100%; height:100%; object-fit:cover; object-position:center 26%; transition:transform .6s ease; }
+  .commission-preview span { position:absolute; right:8px; bottom:8px; padding:5px 8px; background:#100d13; color:var(--ink); font:400 10px/1.35 var(--mono); }
+  .commission-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.48fr); align-items:start; gap:clamp(24px,5vw,72px); margin-top:clamp(36px,5.4vw,72px); }
+  .commission-fields { display:grid; gap:26px; }
+  .commission-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .commission-field { display:grid; align-content:start; gap:8px; font-size:14px; min-width:0; }
+  .commission-field :is(input,select,textarea),.commission-draft textarea { width:100%; min-width:0; min-height:44px; padding:10px 12px; background:#110e15; border:1px solid var(--line); border-radius:0; color:var(--ink); font:400 15px/1.48 'Space Grotesk',sans-serif; color-scheme:dark; }
+  .commission-field :is(input,textarea)::placeholder { color:#928893; }
+  .commission-field textarea,.commission-draft textarea { resize:vertical; }
+  .commission-span { grid-column:1/-1; }
+  .commission-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
+  .commission-check { min-height:46px; display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid #26212b; cursor:pointer; font-size:14px; line-height:1.35; }
+  .commission-check input { flex:none; width:17px; height:17px; accent-color:#be6267; }
+  .commission-check span:last-child { margin-left:auto; color:#d6a5a7; white-space:nowrap; font:400 11px/1.35 var(--mono); }
+  .commission-note { font-size:13px; }
+  .commission-consent { border:0; align-items:flex-start; }
+  .commission-consent input { margin-top:2px; }
+  .commission-consent a { text-decoration:underline; text-underline-offset:3px; }
+  .commission-summary { position:sticky; top:102px; min-width:0; display:grid; align-content:start; gap:13px; padding:clamp(18px,3vw,32px); border:1px solid #503339; background:linear-gradient(150deg,rgba(142,46,58,.17),transparent 65%),#100d13; }
+  .commission-summary output { display:block; font:800 clamp(29px,4.7vw,58px)/1 var(--display); letter-spacing:-.025em; overflow-wrap:anywhere; }
+  .commission-action { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:10px 14px; border:1px solid #935159; background:#5a2129; color:#fff2ee; font:400 12px/1.4 var(--mono); cursor:pointer; transition:background .25s ease,border-color .25s ease; text-align:center; }
+  .commission-action:hover { background:#782c38; border-color:#d78a8d; }
+  .commission-action.secondary { background:#161119; border-color:#54404b; color:var(--ink); }
+  .commission-action.secondary:hover { border-color:var(--cyan); }
+  .commission-draft { display:grid; gap:14px; scroll-margin-top:110px; padding:clamp(18px,3vw,28px); margin-top:28px; border:1px solid var(--line); background:#100e13; }
+  .commission-draft-actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .commission-rules { padding-block:clamp(48px,8vw,110px); scroll-margin-top:90px; }
+  .commission-rules h2 { margin-bottom:20px; }
+  .commission-rules details { border-top:1px solid var(--line); }
+  .commission-rules details:last-child { border-bottom:1px solid var(--line); }
+  .commission-rules summary { min-height:58px; padding:16px 0; cursor:pointer; color:var(--ink); font:700 clamp(17px,2vw,25px)/1.15 var(--display); }
+  .commission-rules summary::marker { color:#d68a8a; }
+  .commission-rules details > div { display:grid; gap:9px; padding:0 0 19px 19px; max-width:900px; }
+  .commission-rules strong { color:var(--ink); }
+  @media (max-width:850px) {
+    .commission-layout { grid-template-columns:minmax(0,1fr); }
+    .commission-summary { position:static; }
+  }
+  @media (max-width:620px) {
+    .commission-checks { grid-template-columns:minmax(0,1fr); }
+    .commission-form-grid { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .commission-view,.commission [data-reveal][data-shown] { animation:none; }
+    .commission [data-reveal] { opacity:1; }
+    .commission *, .commission *::after { transition:none !important; }
+  }
+  .model-stage { position:absolute; inset:4% 3% 12%; display:grid; place-items:center; container-type:size; }
+  .model-lineup { display:grid; grid-template-columns:576fr 576fr 512fr 456fr; column-gap:1.4%; width:min(100cqw,182cqh); aspect-ratio:2.06/1.13; transition:transform .6s ease; }
+  .model-lineup img { display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; }
+  .model-lineup img:last-child { object-fit:cover; }
+  .model-stage:not(.enlarged) .model-lineup { position:absolute; inset:0; display:block; width:100%; height:100%; aspect-ratio:auto; transform-origin:center top; }
+  .model-stage:not(.enlarged) .model-lineup img { position:absolute; bottom:-125%; left:var(--figure-center); width:auto; height:var(--figure-height); max-width:none; object-fit:contain; transform:translateX(-50%); }
+  .model-lineup img:nth-child(1) { --figure-center:17.5%; --figure-height:216%; }
+  .model-lineup img:nth-child(2) { --figure-center:39%; --figure-height:221%; }
+  .model-lineup img:nth-child(3) { --figure-center:60.5%; --figure-height:214%; }
+  .model-lineup img:nth-child(4) { --figure-center:82%; --figure-height:219%; }
+  .model-stage.enlarged { inset:76px 4vw 5vh; pointer-events:none; }
+  .model-stage.enlarged[hidden] { display:none; }
+</style>
+<link rel="stylesheet" href="./mobile.css">
+</helmet>
+
+<div class="site-root" ref="{{ rootRef }}" style="position:relative; background:#0a090c; color:#e9e6ea; font-family:'Space Grotesk',sans-serif; overflow-x:hidden; min-height:100vh;">
+
+  <!-- grain + custom cursor -->
+  <div class="site-grain" style="position:fixed; inset:-50%; z-index:60; pointer-events:none; opacity:.05; mix-blend-mode:overlay; background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22/></svg>'); animation:grain 1.2s steps(3) infinite;"></div>
+  <div class="site-cursor" ref="{{ cursorRef }}" style="position:fixed; top:0; left:0; z-index:110; pointer-events:none; transform:translate(-200px,-200px); will-change:transform; mix-blend-mode:normal; isolation:isolate;">
+    <div data-cursor-inner style="transform:scale(0.625); transform-origin:50% 100%; transition:transform .2s cubic-bezier(.34,1.56,.64,1);">
+      <img src="images/cursor-character.png" alt="" style="width:80px; height:auto; display:block; filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));">
+    </div>
+  </div>
+
+  <!-- PERSISTENT NAV -->
+  <nav class="site-nav" style="position:fixed; top:0; left:0; right:0; z-index:95; display:flex; align-items:center; justify-content:space-between; padding:22px clamp(20px,5vw,64px); mix-blend-mode:difference;">
+    <a class="site-brand" href="#" data-nav="home" data-cursor="1" onClick="{{ goHome }}" style="font-family:'Syne',sans-serif; font-weight:800; font-size:15px; letter-spacing:.14em; cursor:pointer;">HANS&nbsp;FLANNA</a>
+    <div class="site-nav-links" style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;">
+      <button type="button" data-nav="home" data-cursor="1" onClick="{{ goHome }}" style="cursor:pointer; opacity:.55; transition:opacity .3s ease, color .3s ease;"><span class="nav-icon" aria-hidden="true"></span><span>Home</span></button>
+      <button type="button" data-nav="work" data-cursor="1" onClick="{{ goWork }}" style="cursor:pointer; opacity:.55; transition:opacity .3s ease, color .3s ease;"><span class="nav-icon" aria-hidden="true"></span><span>Work</span></button>
+      <button type="button" data-nav="focus" data-cursor="1" onClick="{{ goFocus }}" style="cursor:pointer; opacity:.55; transition:opacity .3s ease, color .3s ease;"><span class="nav-icon" aria-hidden="true"></span><span>Focus</span></button>
+      <button type="button" data-nav="commission" data-cursor="1" onClick="{{ goCommission }}" style="opacity:.55;"><span class="nav-icon" aria-hidden="true"></span><span>Commission</span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE WRAPPER (this is what scales away when contact opens) -->
+  <div ref="{{ pageWrapRef }}" style="position:relative; z-index:2; transform-origin:50% 50%; transition:transform .7s cubic-bezier(.22,.61,.36,1), filter .7s ease;">
+
+    <!-- ===================== HOME ===================== -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div data-page style="animation:pagein .6s ease both;">
+
+      <!-- HERO -->
+      <section class="home-hero" style="position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px clamp(20px,5vw,64px) 60px; overflow:hidden;">
+        <div style="position:absolute; inset:0; z-index:0; pointer-events:none;">
+          <div class="home-glow home-glow-warm" style="position:absolute; top:-10%; left:-5%; width:70%; height:80%; background:radial-gradient(circle at 40% 40%, #b1343a 0%, rgba(155,44,44,0) 62%); filter:blur(40px);"></div>
+          <div class="home-glow home-glow-cool" style="position:absolute; bottom:-15%; right:-8%; width:72%; height:85%; background:radial-gradient(circle at 60% 50%, #2c7a8c 0%, rgba(44,122,140,0) 60%); filter:blur(50px);"></div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 60%, rgba(10,9,12,0) 30%, rgba(10,9,12,0.85) 100%);"></div>
+        </div>
+        <div style="position:relative; z-index:2; max-width:1400px; width:100%; margin:0 auto;">
+          <div class="hero-tagline" data-reveal style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:#caa; margin-bottom:24px; opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease;">One&nbsp;Artist / Every&nbsp;Discipline / One&nbsp;Vision</div>
+          <h1 style="font-family:'Syne',sans-serif; font-weight:800; line-height:.86; letter-spacing:-.02em; font-size:clamp(58px,14vw,220px); ">
+            <span data-reveal style="display:block; opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1s ease;">HANS</span>
+            <span data-reveal style="display:block; opacity:0; transform:translateY(60px); transition:opacity 1s ease .12s, transform 1s ease .12s; color:transparent; -webkit-text-stroke:1.5px #e9e6ea;">FLANNA</span>
+          </h1>
+          <div class="hero-intro" data-reveal style="margin-top:clamp(28px,4vw,48px); max-width:620px; font-size:clamp(15px,1.4vw,19px); line-height:1.65; color:#bdb8c2; opacity:0; transform:translateY(30px); transition:opacity .9s ease .25s, transform .9s ease .25s;">
+            Я 3D-художник, специализирующийся на создании персонажей, костюмов, доспехов и игрового окружения. Воплощаю образы в 3D, сохраняя оригинальные пропорции, характер и индивидуальность персонажа. Работаю с различными художественными стилями, отдавая особое предпочтение средневековью и фентези.
+          </div>
+        </div>
+        <div class="hero-scroll" style="position:absolute; bottom:34px; left:clamp(20px,5vw,64px); z-index:2; display:flex; align-items:center; gap:12px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590; text-transform:uppercase;">
+          <span style="display:inline-block; animation:bob 2s ease-in-out infinite;">↓</span> Scroll&nbsp;to&nbsp;explore
+        </div>
+        <div class="hero-edition" style="position:absolute; bottom:34px; right:clamp(20px,5vw,64px); z-index:2; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590;">EST.&nbsp;PORTFOLIO&nbsp;—&nbsp;2026</div>
+      </section>
+
+      <!-- SERVICES (lives inside Home) -->
+      <section class="home-services" style="position:relative; z-index:2; padding:clamp(80px,12vh,150px) clamp(20px,5vw,64px) clamp(40px,6vw,70px); border-top:1px solid #1c1a20; background:#0c0a0f;">
+        <div class="services-layout" style="max-width:1400px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:clamp(40px,6vw,90px); align-items:start;">
+          <div style="position:sticky; top:104px;">
+            <h2 data-reveal style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,4.6vw,64px); line-height:.92; letter-spacing:-.02em; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease;">SERVICES</h2>
+            <p data-reveal style="margin-top:24px; max-width:380px; color:#bdb8c2; line-height:1.65; font-size:15px; opacity:0; transform:translateY(28px); transition:opacity .9s ease .12s, transform .9s ease .12s;">Полный цикл создания 3D-ассетов (Full Pipeline): от скульптинга и ретопологии до PBR-текстурирования и интеграции в Unreal Engine.</p>
+<ul class="software-list" aria-label="Программы и платформы" data-reveal>
+              <li><img src="images/software/blender.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Blender</span></li>
+              <li><img src="images/software/substance-3d-painter.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Substance 3D Painter</span></li>
+              <li><img src="images/software/cascadeur.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Cascadeur</span></li>
+              <li><img src="images/software/marvelous-designer.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Marvelous Designer</span></li>
+              <li><img src="images/software/unreal-engine.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Unreal Engine</span></li>
+              <li><img src="images/software/mari.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Mari</span></li>
+              <li><img src="images/software/unity.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Unity</span></li>
+              <li><img src="images/software/vrchat.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>VRChat</span></li>
+              <li><img src="images/software/warudo.png" alt="" width="24" height="24" loading="lazy" decoding="async"><span>Warudo</span></li>
+            </ul>
+          </div>
+
+          <div style="display:flex; flex-direction:column;">
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">01</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Высокодетализированные персонажи и объекты на основе фото, сканов и концепт-арта</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .04s, transform .8s ease .04s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">02</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">UV-развёртка и глубокое понимание требований к текстурам высокого разрешения</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .08s, transform .8s ease .08s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">03</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Анатомия и чистая топология — персонажи и объекты, готовые к производству</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .12s, transform .8s ease .12s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">04</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Ретопология, UV-маппинг, карты смещения, груминг и скульптинг</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">05</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">PBR-материалы и текстурные карты (Physically Based Rendering)</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .04s, transform .8s ease .04s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">06</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Наборы текстур: albedo, normal/height, roughness, metalness</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .08s, transform .8s ease .08s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">07</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Оптимизация текстур и материалов под производительность без потери качества</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .12s, transform .8s ease .12s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">08</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Ручная отрисовка стилизованных текстур (Hand-Painted Textures)</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">09</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Стилизованные 3D-аватары в аниме-стилистике для VRChat, VTubing и стриминга</span></div>
+            <div data-reveal data-svc style="display:flex; gap:18px; align-items:flex-start; padding:20px 0; border-bottom:1px solid #1c1a20; opacity:0; transform:translateY(26px); transition:opacity .8s ease .04s, transform .8s ease .04s;"><span style="font-family:'Space Mono',monospace; font-size:12px; color:#2c7a8c; flex:none; padding-top:4px; width:30px;">10</span><span style="font-size:clamp(15px,1.5vw,20px); line-height:1.5; color:#d6d2da;">Риггинг, скиннинг и создание лицевых блендшейпов (ARKit / Visemes)</span></div>
+          </div>
+        </div>
+
+        <!-- tool marquee -->
+        <div style="margin-top:clamp(50px,8vw,90px); padding:clamp(24px,4vw,40px) 0; border-top:1px solid #1c1a20; border-bottom:1px solid #1c1a20; overflow:hidden; white-space:nowrap;">
+          <div style="display:inline-flex; gap:0; animation:marq 28s linear infinite; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(22px,3vw,42px); color:#bdb8c2;">
+            <span aria-hidden="true">BLENDER ✦ SUBSTANCE 3D PAINTER ✦ CASCADEUR ✦ MARVELOUS DESIGNER ✦ UNREAL ENGINE ✦ MARI ✦ UNITY ✦ VRCHAT ✦ WARUDO ✦ PHOTOGRAMMETRY ✦ PBR ✦ RETOPOLOGY ✦ UV MAPPING ✦&nbsp;</span>
+            <span aria-hidden="true">BLENDER ✦ SUBSTANCE 3D PAINTER ✦ CASCADEUR ✦ MARVELOUS DESIGNER ✦ UNREAL ENGINE ✦ MARI ✦ UNITY ✦ VRCHAT ✦ WARUDO ✦ PHOTOGRAMMETRY ✦ PBR ✦ RETOPOLOGY ✦ UV MAPPING ✦&nbsp;</span>
+          </div>
+        </div>
+
+        <!-- wheel cue to contact -->
+        <div class="services-wheel" role="button" tabindex="0" aria-label="Контакты" data-reveal style="margin-top:clamp(40px,6vw,70px); display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease;">
+          <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#6f6a76;">Keep scrolling</div>
+          <div style="width:30px; height:48px; border:1px solid #3a3542; border-radius:16px; position:relative;">
+            <div style="position:absolute; left:50%; top:9px; width:4px; height:9px; background:#b1343a; border-radius:2px; transform:translateX(-50%); animation:bob 1.6s ease-in-out infinite;"></div>
+          </div>
+          <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590;">Scroll down for contacts</div>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <!-- ===================== WORK ===================== -->
+    <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
+    <div class="portfolio-page" data-page style="animation:pagein .6s ease both; min-height:100vh; padding:clamp(110px,16vh,170px) clamp(20px,5vw,64px) clamp(60px,10vh,120px);">
+      <div style="max-width:1400px; margin:0 auto;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:clamp(40px,6vw,72px);">
+          <h2 data-reveal style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(36px,7vw,96px); line-height:.9; letter-spacing:-.02em; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease;">SELECTED WORK</h2>
+          <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.2em; color:#8a8590;">[ 07 Projects ]</span>
+        </div>
+        <div class="work-grid" style="display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(14px,1.6vw,22px);">
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-group="models" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 12; aspect-ratio:32/9; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease .08s, transform .9s ease .08s, border-color .4s ease; cursor:pointer;">
+            <span class="model-stage"><span class="model-lineup ph">
+              <img loading="lazy" decoding="async" src="images/anime-characters-3d.png" alt="Персонаж с чёрными хвостами в жакете">
+              <img loading="lazy" decoding="async" src="images/anime-pink.png" alt="Розоволосый персонаж в сером платье">
+              <img loading="lazy" decoding="async" src="images/anime-blonde.png" alt="Светловолосый персонаж в рубашке и галстуке">
+              <img loading="lazy" decoding="async" src="images/anime-violet.png" alt="Персонаж с фиолетовыми волосами в белом свитере">
+            </span></span>
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.9), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:18px; bottom:16px; right:18px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:18px;">Anime Characters 3D Models</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;" class="work-category">VRChat</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/raubritter-hodrick.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 6; aspect-ratio:16/10; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease, border-color .4s ease; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/raubritter-hodrick.png" alt="Raubritter Hodrick" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:8% 30%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.9), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:20px; bottom:18px; right:20px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(18px,2vw,26px);">Hero Character — «Raubritter Hodrick»</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">CHARACTER</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/the-crossroads-inn.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 6; aspect-ratio:16/10; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease .08s, transform .9s ease .08s, border-color .4s ease; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/the-crossroads-inn.png" alt="The Crossroads Inn" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.03; object-position:50% 50%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.92), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:20px; bottom:18px; right:20px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(16px,1.7vw,22px);">The Crossroads Inn</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">ENV</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/character-sculpt-costume.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 4; aspect-ratio:1/1; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease, border-color .4s ease; display:block; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/character-sculpt-costume.png" alt="Props &amp; Simulation" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 6%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.92), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:18px; bottom:16px; right:18px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:17px;">Props &amp; Simulation</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">Asset</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/digital-double-front-profile.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 4; aspect-ratio:1/1; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease .08s, transform .9s ease .08s, border-color .4s ease; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/digital-double-front-profile.png" alt="Digital Double Scan" style="position:absolute; left:-22.3%; top:-44%; width:237.5%; max-width:none; height:auto; scale:1.03; transform-origin:30% 65%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.9), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:18px; bottom:16px; right:18px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:18px;">Digital Double Scan</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">AI Scan</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/cinematic-ue6.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 4; aspect-ratio:1/1; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease .16s, transform .9s ease .16s, border-color .4s ease; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/cinematic-ue6.png" alt="Cinematic Shot — UE6" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.92), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:18px; bottom:16px; right:18px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:18px;">Cinematic Shot — UE6</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">Cinema</span></span>
+          </button>
+          <button type="button" data-tilt data-reveal data-cursor="1" data-lightbox-src="images/welcome-traveler.png" style="padding:0; min-width:0; color:inherit; text-align:left; grid-column:span 12; aspect-ratio:32/9; position:relative; overflow:hidden; background:#08070a; border:1px solid #221f28; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease, border-color .4s ease; cursor:pointer;">
+            <img class="ph" loading="lazy" decoding="async" src="images/welcome-traveler.png" alt="Welcome, Traveler!" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:38% 24%; transition:transform .6s ease;">
+            <span style="position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(to top, rgba(8,7,10,.9), rgba(8,7,10,0)); pointer-events:none;"></span>
+            <span style="position:absolute; left:24px; bottom:22px; right:24px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;"><span style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(20px,2.4vw,32px);">Real-time Cinematic</span><span style="font-family:'Space Mono',monospace; font-size:11px; color:#8a8590;">FULL SEQUENCE</span></span>
+          </button>
+        </div>
+        <div data-reveal style="margin-top:18px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.16em; color:#6f6a76; opacity:0; transform:translateY(20px); transition:opacity .9s ease, transform .9s ease;"><span class="desktop-only">Click the images to enlarge</span><span class="mobile-only">Tap a project to see details</span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===================== FOCUS ===================== -->
+    <sc-if value="{{ isFocus }}" hint-placeholder-val="{{ false }}">
+    <div class="portfolio-page" data-page style="animation:pagein .6s ease both; min-height:100vh; padding:clamp(110px,16vh,170px) clamp(20px,5vw,64px) clamp(60px,10vh,120px); background:#0c0a0f;">
+      <div style="max-width:1400px; margin:0 auto;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:clamp(30px,5vw,56px);">
+          <h2 data-reveal style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(36px,7vw,96px); line-height:.9; letter-spacing:-.02em; opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease;">FOCUS</h2>
+        </div>
+        <div style="border-top:1px solid #211e27;">
+          <a href="https://grokipedia.com/search?q=Art%20direction" target="_self" rel="noreferrer" title="Grokipedia · Art direction" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">01</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">Visual Development &amp; Art Direction</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=3D%20character%20modeling" target="_self" rel="noreferrer" title="Grokipedia · 3D character modeling" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .06s, transform .8s ease .06s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">02</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">3D Character</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=3D%20environment%20design" target="_self" rel="noreferrer" title="Grokipedia · 3D environment design" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .12s, transform .8s ease .12s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">03</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">3D Environment</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=Computer%20animation" target="_self" rel="noreferrer" title="Grokipedia · Computer animation" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .18s, transform .8s ease .18s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">04</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">3D Animation</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=Cutscene" target="_self" rel="noreferrer" title="Grokipedia · Cutscene" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .24s, transform .8s ease .24s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">05</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">Narrative &amp; Cinematics</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=VTuber" target="_self" rel="noreferrer" title="Grokipedia · VTuber" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .30s, transform .8s ease .30s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">06</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">VTube &amp; Streaming</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+          <a href="https://grokipedia.com/search?q=Not%20safe%20for%20work" target="_self" rel="noreferrer" title="Grokipedia · Not safe for work" data-reveal data-focusrow style="opacity:0; transform:translateY(30px); transition:opacity .8s ease .36s, transform .8s ease .36s;"><div style="display:flex; align-items:center; gap:clamp(16px,3vw,40px); padding:clamp(20px,3vw,34px) 0; border-bottom:1px solid #211e27;"><span style="font-family:'Space Mono',monospace; font-size:13px; color:#9b2c2c; width:40px; flex:none;">07</span><span class="ftitle" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(24px,4.4vw,56px); line-height:1; letter-spacing:-.01em; transition:color .3s ease, transform .4s ease;">NSFW</span><span class="focus-external" aria-hidden="true">↗</span></div></a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+
+    <!-- ===================== COMMISSION ===================== -->
+    <sc-if value="{{ isCommission }}" hint-placeholder-val="{{ false }}">
+    <section class="commission" data-page aria-labelledby="{{ commissionHeadingId }}" lang="ru">
+      <div class="commission-inner">
+        <sc-if value="{{ isCommissionIndex }}" hint-placeholder-val="{{ false }}">
+        <div class="commission-view">
+        <button class="briefStart" type="button" aria-haspopup="dialog" data-cursor="1">
+ <span class="briefGallery" aria-hidden="true"><span><img src="images/raubritter-hodrick.png" alt="" decoding="async"><img src="images/the-crossroads-inn.png" alt="" decoding="async"><img src="images/character-sculpt-costume.png" alt="" decoding="async"><img src="images/digital-double-front-profile.png" alt="" decoding="async"><img src="images/cinematic-ue6.png" alt="" decoding="async"><img src="images/welcome-traveler.png" alt="" decoding="async"><img src="images/raubritter-hodrick.png" alt="" decoding="async"></span></span>
+ <span class="briefText"><strong id="commission-title" lang="en">COMMISSION</strong></span>
+ <span class="briefCTA">Оформить заявку <span aria-hidden="true">→</span></span>
+ </button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isApplication }}" hint-placeholder-val="{{ false }}">
+        <div class="commission-view commission-application">
+          <h2 id="application-title" data-reveal>Что хотите заказать?</h2>
+          <button type="button" lang="en" data-reveal data-cursor="1" onClick="{{ goCharacters }}">Characters <span aria-hidden="true">↗</span></button>
+          <button type="button" lang="en" data-reveal data-cursor="1" onClick="{{ goEnvironment }}">Environment <span aria-hidden="true">↗</span></button>
+          <button type="button" lang="en" data-reveal data-cursor="1" onClick="{{ goAsset }}">Assets <span aria-hidden="true">↗</span></button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isCharacterMenu }}" hint-placeholder-val="{{ false }}">
+        <div class="commission-view commission-application">
+          <button class="commission-back" type="button" onClick="{{ goApplication }}" data-cursor="1"><span aria-hidden="true">←</span> Все направления</button>
+          <h2 id="character-menu-title" lang="en" data-reveal>Characters</h2>
+          <button type="button" data-reveal data-cursor="1" onClick="{{ goLow }}">Аниме-персонаж <span aria-hidden="true">↗</span></button>
+          <button type="button" data-reveal data-cursor="1" onClick="{{ goHigh }}">Высокодетализированный игровой персонаж <span aria-hidden="true">↗</span></button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isCommissionOrder }}" hint-placeholder-val="{{ false }}">
+        <div class="commission-view">
+        <header class="commission-order-header" data-reveal>
+          <button class="commission-back" type="button" onClick="{{ goOrderParent }}" data-cursor="1"><span aria-hidden="true">←</span> {{ commissionBackLabel }}</button>
+          <h2 id="commission-order-title">{{ commissionTitle }}</h2>
+          <p>{{ commissionIntro }}</p>
+        </header>
+        <form data-commission-form data-commission-order="{{ commissionRoute }}" onSubmit="{{ prepareCommission }}">
+          <div class="commission-layout">
+            <div class="commission-fields" data-reveal>
+              <fieldset>
+                <legend class="commission-legend">Ваш проект</legend>
+                <div class="commission-form-grid">
+                  <label class="commission-field">
+                    Ник
+                    <input name="nickname" type="text" autocomplete="nickname" maxlength="80" pattern=".*\S.*" required="{{ true }}">
+                  </label>
+                  <label class="commission-field">
+                    Telegram или Discord
+                    <input name="contact" type="text" maxlength="100" pattern=".*\S.*" placeholder="@username" required="{{ true }}">
+                  </label>
+                  <sc-if value="{{ isCommissionAsset }}" hint-placeholder-val="{{ false }}">
+                  <label class="commission-field commission-span">
+                    Тип ассета
+                    <select name="assetType" required="{{ true }}">
+                      <option value="">Выберите тип ассета</option>
+                      <option value="outfit">Костюм или броня</option>
+                      <option value="accessory">Аксессуар</option>
+                      <option value="prop">Предмет или реквизит</option>
+                      <option value="other">Другое</option>
+                    </select>
+                  </label>
+                  </sc-if>
+                  <label class="commission-field commission-span">
+                    {{ commissionDescriptionLabel }}
+                    <textarea name="description" rows="4" maxlength="1200" placeholder="{{ commissionPlaceholder }}" required="{{ true }}"></textarea>
+                  </label>
+                  <label class="commission-field">
+                    Ссылки на референсы или модель
+                    <input name="references" type="text" maxlength="800" placeholder="Вставьте ссылки">
+                  </label>
+                  <label class="commission-field">
+                    Желаемый срок
+                    <input name="deadline" type="text" maxlength="100" placeholder="Дата или «гибкий»">
+                  </label>
+                  <sc-if value="{{ hasCommissionFormat }}" hint-placeholder-val="{{ false }}">
+                  <label class="commission-field commission-span">
+                    {{ commissionFormatLabel }}
+                    <input name="projectFormat" type="text" maxlength="120" placeholder="{{ commissionFormatPlaceholder }}">
+                  </label>
+                  </sc-if>
+                  <label class="commission-field commission-span">
+                    Где будете использовать результат?
+                    <select name="usage">
+                      <option value="personal">Личное использование</option>
+                      <option value="streaming">Стриминг или VTubing</option>
+                      <option value="commercial">Коммерческое использование</option>
+                    </select>
+                  </label>
+                  <p class="commission-note commission-span">Референсы и исходные файлы можно также прикрепить к сообщению в Telegram.</p>
+                </div>
+              </fieldset>
+
+              <sc-if value="{{ isCommissionCharacter }}" hint-placeholder-val="{{ false }}">
+              <fieldset>
+                <legend class="commission-legend">Дополнительные опции</legend>
+                <div class="commission-checks">
+                  <label class="commission-check"><input type="checkbox" name="extra" value="База под будущие наряды" data-price="150">База под наряды<span>+$150</span></label>
+                  <label class="commission-check"><input type="checkbox" name="extra" value="Дополнительный наряд" data-price="200">Дополнительный наряд<span>от +$200</span></label>
+                  <label class="commission-check"><input type="checkbox" name="extra" value="Face Tracking iPhone / ARKit" data-price="200">Face Tracking / ARKit<span>+$200</span></label>
+                  <label class="commission-check"><input type="checkbox" name="extra" value="Пакет VRM / VSF / Vnyan / Warudo" data-price="50">VRM / VSF / Vnyan / Warudo<span>+$50</span></label>
+                  <label class="commission-check"><input type="checkbox" name="priority">Приоритетная очередь<span>+30%</span></label>
+                  <label class="commission-check"><input type="checkbox" name="extra" value="NSFW" data-price="200">NSFW<span>от +$200</span></label>
+                  <label class="commission-field" style="padding-top:12px">
+                    Дополнительные эмоции · +$25 за выражение
+                    <input name="expressions" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+                  </label>
+                </div>
+                <label class="commission-check">
+                  <input type="checkbox" name="discount">Запросить скидку для тематического гуманоидного персонажа<span>−10% от базы</span>
+                </label>
+              </fieldset>
+
+              </sc-if>
+
+              <label class="commission-check commission-consent">
+                <input type="checkbox" name="consent" required="{{ true }}">
+                <span style="margin:0;color:inherit;white-space:normal;font:inherit">Я ознакомился с <button class="terms-trigger" type="button" popovertarget="commission-rules">условиями заказа</button>, принимаю их и понимаю, какую работу и какой результат оплачиваю.</span>
+              </label>
+            </div>
+
+            <aside class="commission-summary" data-reveal aria-label="Оценка заказа">
+              <button class="commission-preview" type="button" aria-label="Увеличить пример из портфолио" data-lightbox-src="{{ commissionImage }}" data-lightbox-alt="Пример работы из портфолио Hans Flanna" data-cursor="1">
+                <img loading="lazy" src="{{ commissionImage }}" alt="" decoding="async">
+                <span>Пример из портфолио ↗</span>
+              </button>
+              <span class="commission-legend">Предварительная стоимость</span>
+              <output data-commission-price aria-live="polite">{{ commissionPrice }}</output>
+              <p class="commission-note" data-commission-estimate-note>Итоговую цену и дату старта согласуем после просмотра референсов.</p>
+              <button class="commission-action" type="submit" data-cursor="1">Подготовить заявку <span aria-hidden="true">↗</span></button>
+            </aside>
+          </div>
+        </form>
+
+        <section class="commission-draft" data-commission-draft hidden="{{ true }}" aria-labelledby="commission-draft-title">
+          <h3 id="commission-draft-title" tabindex="-1">Заявка готова</h3>
+          <p id="commission-draft-instructions">Скопируйте текст и отправьте его в Telegram. При необходимости прикрепите изображения или файлы модели.</p>
+          <textarea rows="9" data-commission-draft-text aria-label="Текст заявки" aria-describedby="commission-draft-instructions"></textarea>
+          <div class="commission-draft-actions">
+            <button class="commission-action" type="button" data-commission-copy data-cursor="1">Скопировать заявку</button>
+            <a class="commission-action secondary" href="https://t.me/flanshanna" target="_blank" rel="noopener noreferrer" data-cursor="1">Открыть Telegram ↗</a>
+          </div>
+          <p class="commission-note" data-commission-copy-status aria-live="polite"></p>
+        </section>
+
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ showCommissionRules }}">
+        <section popover="{{ commissionRulesPopover }}" id="commission-rules" class="commission-rules" aria-labelledby="commission-rules-title">
+          <sc-if value="{{ isCommissionOrder }}"><button type="button" class="commission-rules-close" aria-label="Закрыть условия" popovertarget="commission-rules" popovertargetaction="hide">×</button></sc-if>
+          <h2 id="commission-rules-title" data-reveal>Условия заказа</h2>
+          <details data-reveal open="{{ true }}">
+            <summary>Что можно заказать и какие нужны референсы</summary>
+            <div>
+              <p>Создаю 3D-персонажей, аниме-аватары, костюмы и броню для существующих моделей, отдельные ассеты и игровое окружение. При оформлении заявки приложите референсы персонажа или объекта с разных ракурсов, включая крупные планы ключевых деталей. При наличии добавьте описание, эскизы, концепт-арты, существующую 3D-модель или Live2D, а также технические требования проекта.</p>
+              <p>Сложные анимации и VFX, мехи и нарочито абсурдные модели выходят за рамки этих заказов.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>Цены, скидка и состав модели</summary>
+            <div>
+              <p>Высокодетализированные персонажи — от $5 000. Аниме-модели — от $1 000 в зависимости от стилистики. Итоговая стоимость зависит от стилистики, уровня детализации и сложности модели. Стоимость отдельных ассетов (оружие, броня, одежда) и окружения рассчитывается индивидуально.</p>
+              <p>На базовую стоимость гуманоидных персонажей в средневековой, тёмно-фэнтезийной или исекай-тематике по согласованию предоставляется скидка 10%. На дополнительные услуги скидка не распространяется. Приоритетная очередь +30% от базовой стоимости модели без учёта доплат.</p>
+              <p>Аниме-модели подготавливаются для VRChat и включают геометрию, текстуры, риг, физику и базовый набор из 17 мимических выражений по стандарту VRM.</p>
+              <p>Вам передается исходный файл Blender, Unity Package, FBX и папка с текстурами. Подготовка моделей в формате VRM, VSF, VNyan и Warudo, а также создание дополнительных выражений лица оплачиваются отдельно.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>Очередь, оплата и сроки</summary>
+            <div>
+              <p>Заявки рассматриваются в порядке поступления. При отсутствии ответа в течение 14 дней заявка считается отклонённой. После одобрения согласовываем образ персонажа, комплектацию модели, итоговую стоимость и дату начала работ. При наличии очереди предупреждаю заранее.</p>
+              <p>Предпочтительный способ оплаты внутри России — СБП. Для клиентов из Америки, Европы и Азии оплата осуществляется через Boosty.</p>
+              <p>Заказы стоимостью до $1 000 включительно оплачиваются полностью в день начала работ. Заказы свыше $1 000 оплачиваются двумя платежами по 50%: в день начала работ и после завершения текстурирования.</p>
+              <p>Ориентировочный срок выполнения 1–2 месяца с момента первого платежа, в зависимости от сложности модели и текущей загруженности.</p>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>Правки, права и отмена</summary>
+            <div>
+              <p>В стоимость модели включены два раунда правок геометрии до начала текстурирования. После этого этапа допускаются только правки текстур. Каждый дополнительный раунд правок — $40.</p>
+              <p>Стандартная лицензия разрешает использование модели в личных некоммерческих проектах, стриминге и VTubing при обязательном указании авторства.</p>
+              <p>Коммерческая лицензия +100% от базовой стоимости модели с учётом скидок, но без учёта доплат. При наличии коммерческой лицензии указание авторства необязательно.</p>
+              <p>При отмене заказа по инициативе клиента первоначальный платёж не возвращается, а все права на модель и её промежуточные версии сохраняются за исполнителем.</p>
+              <p>При отмене заказа по инициативе исполнителя все внесённые платежи возвращаются в полном объёме, а модель и её промежуточные версии удаляются.</p>
+            </div>
+          </details>
+        </section>
+        </sc-if>
+      </div>
+    </section>
+    </sc-if>
+
+  </div><!-- /pageWrap -->
+
+  <!-- Contacts follow Home on mobile and open as a wheel overlay on desktop. -->
+  <div id="contacts" class="contact-panel" data-current-page="{{ currentPage }}" ref="{{ contactRef }}" style="position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; justify-content:center; padding:120px clamp(20px,5vw,64px) 50px; background:#09080b; opacity:0; transform:scale(1.15); pointer-events:none; transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); overflow:hidden;">
+    <div style="position:absolute; inset:0; z-index:0; pointer-events:none;">
+      <div style="position:absolute; bottom:-30%; left:18%; width:60%; height:95%; background:radial-gradient(circle at 50% 60%, #9b2c2c 0%, rgba(155,44,44,0) 60%); filter:blur(60px); animation:stormA 6s ease-in-out infinite; opacity:.55;"></div>
+      <div style="position:absolute; bottom:-20%; right:4%; width:52%; height:85%; background:radial-gradient(circle at 50% 50%, #2c7a8c 0%, rgba(44,122,140,0) 60%); filter:blur(60px); animation:stormB 7s ease-in-out infinite; opacity:.5;"></div>
+    </div>
+    <div style="position:relative; z-index:2; max-width:1400px; width:100%; margin:0 auto;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+        <span style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:#caa;">Available for collaboration</span>
+      </div>
+      <h2 style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(44px,11vw,150px); line-height:.85; letter-spacing:-.02em;">LET'S BUILD<br>WORLDS</h2>
+      <div style="margin-top:clamp(36px,5vw,64px); display:flex; flex-wrap:wrap; gap:clamp(20px,4vw,56px);">
+        <a href="https://boosty.to/hansflanna" data-cursor="1" data-contact style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590;">BOOSTY</span><span class="cval" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(18px,2vw,26px); transition:color .3s ease;">boosty.to/hansflanna</span></a>
+        <a href="https://t.me/flanshanna" data-cursor="1" data-contact style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590;">TELEGRAM</span><span class="cval" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(18px,2vw,26px); transition:color .3s ease;">@flanshanna</span></a>
+        <a href="https://hansflanna.artstation.com" data-cursor="1" data-contact style="display:flex; flex-direction:column; gap:6px;"><span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590;">ARTSTATION</span><span class="cval" style="font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(18px,2vw,26px); transition:color .3s ease;">hansflanna.artstation.com</span></a>
+      </div>
+      <div class="contact-wheel" role="button" tabindex="0" aria-label="Вернуться к услугам" style="margin-top:clamp(40px,6vw,72px); display:flex; align-items:center; gap:12px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; color:#8a8590; text-transform:uppercase;">
+        <span style="display:inline-block; animation:bob 1.8s ease-in-out infinite;"><span class="desktop-only">↑</span><span class="mobile-only">↓</span></span><span><span class="desktop-only">Scroll up to go back</span><span class="mobile-only">Swipe down to return</span></span>
+      </div>
+    </div>
+    <div class="contact-edition" style="position:absolute; bottom:34px; right:clamp(20px,5vw,64px); z-index:2; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.16em; color:#6f6a76;">© 2027 HANS FLANNA</div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="site-lightbox" ref="{{ lightboxRef }}" style="position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center; background:rgba(6,5,8,.95); padding:clamp(20px,5vw,60px);">
+    <button data-lightbox-close data-cursor="1" aria-label="Close" style="position:absolute; top:24px; right:28px; width:46px; height:46px; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid #3a3542; color:#e9e6ea; font-family:'Space Grotesk',sans-serif; font-size:24px; line-height:1; cursor:pointer; border-radius:2px; transition:border-color .3s ease, background .3s ease;">×</button>
+    <div class="model-stage enlarged" data-lightbox-lineup hidden="{{ true }}"></div>
+    <img data-lightbox-img alt="" style="max-width:92vw; max-height:88vh; object-fit:contain; box-shadow:0 30px 90px rgba(0,0,0,.6);">
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: "commission" };
+
+  commissionOrders = {
+    "commission-low": {
+      title: "Аниме-персонаж",
+      intro: "Стилизованная модель для VRChat, VTubing или вашего проекта с учётом платформы и оборудования.",
+      descriptionLabel: "Опишите персонажа и его стиль",
+      placeholder: "Силуэт, внешность, одежда и детали, которые важно сохранить",
+      image: "images/welcome-traveler.png",
+      price: 1000,
+    },
+    "commission-high": {
+      title: "Высокодетализированный игровой персонаж",
+      intro: "Детальная модель для игрового проекта с учётом художественного стиля и технических требований.",
+      descriptionLabel: "Опишите персонажа и ключевые детали",
+      placeholder: "Внешность, волосы, материалы, слои одежды и крупные планы деталей",
+      image: "images/raubritter-hodrick.png",
+      price: 5000,
+    },
+    "commission-environment": {
+      title: "Игровое окружение",
+      intro: "Создам игровое окружение по вашим референсам. Опишите масштаб, стиль и технические требования проекта.",
+      descriptionLabel: "Опишите локацию и состав сцены",
+      placeholder: "Тип локации, размеры, ключевые объекты и нужный уровень детализации",
+      formatLabel: "Движок или формат",
+      formatPlaceholder: "Например, Unreal Engine, Unity или Blender",
+      image: "images/the-crossroads-inn.png",
+    },
+    "commission-asset": {
+      title: "Персональный ассет",
+      intro: "Создам костюм, броню, аксессуар или предмет по вашим референсам. Если ассет предназначен для готового персонажа, приложите его модель.",
+      descriptionLabel: "Опишите ассет и его назначение",
+      placeholder: "Форма, материалы, детали, размер и требования к совместимости",
+      formatLabel: "Целевая модель, движок или формат",
+      formatPlaceholder: "Например, Blender, Unity или модель, на которую нужно подогнать костюм",
+      image: "images/character-sculpt-costume.png",
+    },
+  };
+
+  renderVals() {
+    const page = this.state.page;
+    const order = this.commissionOrders[page];
+    const go = (p) => {
+      this._closeContact(true);
+      if (this.state.page !== p) this.setState({ page: p });
+    };
+    return {
+      rootRef: (el) => { this.root = el; },
+      cursorRef: (el) => { this.cursor = el; },
+      pageWrapRef: (el) => { this.pageWrap = el; },
+      contactRef: (el) => { this.contactEl = el; },
+      lightboxRef: (el) => { this.lightbox = el; },
+      currentPage: page,
+      isHome: page === "home",
+      isWork: this.state.page === "work",
+      isFocus: this.state.page === "focus",
+      goHome: (event) => {
+        event?.preventDefault();
+        if (this.state.page === "home") {
+          if (this._contactOpen) this._closeContact();
+          window.scrollTo(0, 0);
+        } else go("home");
+      },
+      goWork: () => go("work"),
+      goFocus: () => go("focus"),
+      isCommission: page.startsWith("commission"),
+      isApplication: page === "commission-application",
+      isCharacterMenu: page === "commission-characters",
+      isCommissionIndex: page === "commission",
+      showCommissionRules: page === "commission" || Boolean(order),
+      commissionRulesPopover: order ? "auto" : undefined,
+      isCommissionOrder: Boolean(order),
+      isCommissionAsset: page === "commission-asset",
+      isCommissionCharacter: Boolean(order?.price),
+      commissionHeadingId: order ? "commission-order-title" : ({
+        "commission-application": "application-title",
+        "commission-characters": "character-menu-title",
+      }[page] || "commission-title"),
+      commissionBackLabel: order?.price ? "Типы персонажей" : "Все направления",
+      hasCommissionFormat: Boolean(order?.formatLabel),
+      commissionFormatLabel: order?.formatLabel,
+      commissionFormatPlaceholder: order?.formatPlaceholder,
+      commissionRoute: page,
+      commissionTitle: order?.title,
+      commissionIntro: order?.intro,
+      commissionDescriptionLabel: order?.descriptionLabel,
+      commissionPlaceholder: order?.placeholder,
+      commissionImage: order?.image,
+      commissionPrice: order?.price ? "от $" + order.price.toLocaleString("ru-RU") : "По оценке",
+      goCommission: () => go("commission"),
+      goApplication: () => go("commission-application"),
+      goCharacters: () => go("commission-characters"),
+      goEnvironment: () => go("commission-environment"),
+      goOrderParent: () => go(order?.price ? "commission-characters" : "commission-application"),
+      goLow: () => go("commission-low"),
+      goHigh: () => go("commission-high"),
+      goAsset: () => go("commission-asset"),
+      prepareCommission: this._prepareCommission,
+    };
+  }
+
+  // ---- reveal (env-agnostic: scroll + MutationObserver, no rAF/IO gating) ----
+  _reveal = (el) => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; el.dataset.shown = "1"; };
+
+  _sweep = () => {
+    const scope = this.root; if (!scope) return;
+    const nodes = scope.querySelectorAll("[data-reveal]:not([data-shown])");
+    // When the document can't be seen (backgrounded tab/iframe), rAF and CSS
+    // animations are suspended and there is no scroll — just reveal everything
+    // so content is never stuck invisible.
+    if (document.hidden) { nodes.forEach(this._reveal); return; }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    nodes.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) this._reveal(el);
+    });
+  };
+
+  // After new sc-if content mounts, layout may not be ready on the first tick —
+  // sweep again a few times (timers fire even when rAF is suspended).
+  _pump = () => {
+    this._sweep();
+    [40, 160, 400, 900].forEach((t) => setTimeout(this._sweep, t));
+  };
+
+  // ---- contact overlay ----
+  _openContact = () => {
+    this._contactOpen = true;
+    if(this.contactEl) this.contactEl.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    if (this.pageWrap) { this.pageWrap.style.transform = "scale(0.92)"; this.pageWrap.style.filter = "blur(7px) brightness(0.45)"; }
+    if (this.contactEl) { this.contactEl.dataset.open = "true"; this.contactEl.style.opacity = "1"; this.contactEl.style.transform = "scale(1)"; this.contactEl.style.pointerEvents = "auto"; }
+  };
+  _closeContact = (instant) => {
+    this._contactOpen = false;
+    document.body.style.overflow = "";
+    if (this.pageWrap) { this.pageWrap.style.transition = instant ? "none" : ""; this.pageWrap.style.transform = ""; this.pageWrap.style.filter = ""; }
+    if (this.contactEl) { delete this.contactEl.dataset.open; this.contactEl.style.opacity = "0"; this.contactEl.style.transform = "scale(1.15)"; this.contactEl.style.pointerEvents = "none"; }
+  };
+
+  _startSwipe = (e) => {
+    this._swipe = null;
+    if (this.state.page !== "home" || e.touches.length !== 1 || document.querySelector("dialog[open]")) return;
+    const open = !!this._contactOpen;
+    if (open ? this.contactEl.scrollTop > 1 : window.scrollY + innerHeight < document.documentElement.scrollHeight - 5) return;
+    const t = e.touches[0];
+    this._swipe = {x:t.clientX,y:t.clientY,open};
+  };
+  _moveSwipe = (e) => {
+    const s = this._swipe;
+    if (!s) return;
+    const t = e.touches[0];
+    const dy = (s.y-t.clientY)*(s.open?-1:1);
+    if (e.touches.length !== 1 || dy < -6 || Math.abs(t.clientX-s.x)>Math.max(14,dy)) return this._cancelSwipe();
+    if (dy>0 && e.cancelable) e.preventDefault();
+    const hint = this.root.querySelector(s.open?".contact-wheel":".services-wheel");
+    if (hint) hint.style.translate = "0 "+(s.open?1:-1)*Math.min(24,Math.max(0,dy)/3)+"px";
+  };
+  _cancelSwipe = () => {
+    this._swipe = null;
+    this.root.querySelectorAll(".services-wheel,.contact-wheel").forEach(el=>el.style.translate="");
+  };
+  _endSwipe = (e) => {
+    const s = this._swipe;
+    if (!s) return;
+    this._cancelSwipe();
+    const t = e.changedTouches[0];
+    const dy = (s.y-t.clientY)*(s.open?-1:1);
+    if (this.state.page !== "home" || dy<64 || dy<1.3*Math.abs(s.x-t.clientX)) return;
+    if (s.open) this._closeContact();
+    else this._openContact();
+  };
+  _cueClick = (e) => {
+    if (e.target.closest(".services-wheel")) this._openContact();
+    if (e.target.closest(".contact-wheel")) this._closeContact();
+  };
+  _onWheel = (e) => {
+    if (this.state.page !== "home" || window.matchMedia("(max-width:700px)").matches) return;
+    const now = Date.now();
+    if (now < (this._lock || 0)) { if (this._contactOpen) e.preventDefault(); return; }
+    if (!this._contactOpen) {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+      if (atBottom && e.deltaY > 0) { e.preventDefault(); this._openContact(); this._lock = now + 950; }
+    } else {
+      e.preventDefault();
+      if (e.deltaY < 0) { this._closeContact(); this._lock = now + 950; }
+    }
+  };
+
+
+  _commissionEstimate = (form) => {
+    const order = this.commissionOrders[form.dataset.commissionOrder];
+    const money = (amount) => "$" + amount.toLocaleString("ru-RU");
+    const hint = "Итоговую цену и дату старта согласуем после просмотра референсов.";
+    if (!order.price) {
+      const assetType = form.elements.assetType;
+      return {
+        price: assetType?.value === "outfit" ? "от $200" : "По оценке",
+        note: assetType ? "Цену, форматы и совместимость согласуем по референсам и исходной модели." : hint,
+      };
+    }
+
+    const base = order.price;
+    const discount = form.elements.discount.checked;
+    const modelPrice = discount ? base * 0.9 : base;
+    const commercial = form.elements.usage.value === "commercial" ? modelPrice : 0;
+    const priority = form.elements.priority.checked ? base * 0.3 : 0;
+    const expressions = Math.max(0, form.elements.expressions.valueAsNumber || 0);
+    const options = Array.from(form.querySelectorAll("[data-price]:checked:not(:disabled)"));
+    const extras = options.reduce((sum, option) => sum + Number(option.dataset.price), 0);
+    return {
+      price: "от " + money(modelPrice + commercial + priority + expressions * 25 + extras),
+      note: discount ? "Оценка при согласовании скидки. " + hint : hint,
+    };
+  };
+
+  _bindCommission = (form) => {
+    if (!form || form.dataset.bound) return;
+    const page = form.closest(".commission");
+    const draft = page.querySelector("[data-commission-draft]");
+    const draftText = draft.querySelector("[data-commission-draft-text]");
+    const copyStatus = draft.querySelector("[data-commission-copy-status]");
+    const price = form.querySelector("[data-commission-price]");
+    const note = form.querySelector("[data-commission-estimate-note]");
+    form.dataset.bound = "1";
+    draftText.readOnly = true;
+
+    const update = () => {
+      form.elements.description.setCustomValidity("");
+      const estimate = this._commissionEstimate(form);
+      if (price.textContent !== estimate.price) price.textContent = estimate.price;
+      if (note.textContent !== estimate.note) note.textContent = estimate.note;
+      draft.hidden = true;
+    };
+    form.addEventListener("input", update);
+    update();
+
+    draft.querySelector("[data-commission-copy]").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(draftText.value);
+        copyStatus.textContent = "Заявка скопирована. Вставьте её в сообщение в Telegram.";
+      } catch {
+        draftText.focus();
+        draftText.select();
+        copyStatus.textContent = "Текст выделен. Скопируйте его сочетанием Ctrl+C или через меню устройства.";
+      }
+    });
+  };
+
+  _prepareCommission = (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const description = form.elements.description;
+    if (!description.value.trim()) {
+      description.setCustomValidity("Кратко опишите, что нужно сделать.");
+      description.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const get = (name) => String(data.get(name) || "").trim();
+    const order = this.commissionOrders[form.dataset.commissionOrder];
+    const assetType = form.elements.assetType?.selectedOptions[0].textContent;
+    const usage = form.elements.usage.selectedOptions[0].textContent;
+    const extras = data.getAll("extra");
+    if (data.has("priority")) extras.push("Приоритетная очередь");
+    if (Number(get("expressions")) > 0) extras.push("Дополнительные эмоции: " + get("expressions"));
+    const estimate = this._commissionEstimate(form);
+    const lines = [
+      "Заявка hansi.lab",
+      "Заказ: " + order.title,
+      assetType && "Тип ассета: " + assetType,
+      "Ник: " + get("nickname"),
+      "Связь: " + get("contact"),
+      "Описание: " + get("description"),
+      get("references") && "Референсы: " + get("references"),
+      get("deadline") && "Желаемый срок: " + get("deadline"),
+      "Использование: " + usage,
+      get("projectFormat") && order.formatLabel + ": " + get("projectFormat"),
+      extras.length && "Опции: " + extras.join(", "),
+      data.has("discount") && "Прошу рассмотреть тематическую скидку 10%.",
+      "Предварительная оценка: " + estimate.price,
+      "С условиями заказа ознакомился и согласен.",
+    ];
+    const draft = form.closest(".commission").querySelector("[data-commission-draft]");
+    draft.querySelector("[data-commission-draft-text]").value = lines.filter(Boolean).join("\n");
+    draft.querySelector("[data-commission-copy-status]").textContent = "";
+    draft.hidden = false;
+    draft.scrollIntoView({ block: "start" });
+    draft.querySelector("h3").focus({ preventScroll: true });
+  };
+
+  // ---- interaction binding (idempotent, re-run on page change) ----
+  _bind = () => {
+    const scope = this.root; if (!scope) return;
+    this._bindCommission(scope.querySelector("[data-commission-form]"));
+    const C = this.cursor;
+    scope.querySelectorAll("[data-cursor]:not([data-cbcur])").forEach((el) => {
+      el.dataset.cbcur = "1";
+      el.addEventListener("mouseenter", () => { if (C) { const inner = C.querySelector("[data-cursor-inner]"); if (inner) inner.style.transform = "scale(0.78) rotate(-8deg)"; } });
+      el.addEventListener("mouseleave", () => { if (C) { const inner = C.querySelector("[data-cursor-inner]"); if (inner) inner.style.transform = "scale(0.625) rotate(0deg)"; } });
+    });
+    scope.querySelectorAll("[data-focusrow]:not([data-cbfocus])").forEach((row) => {
+      row.dataset.cbfocus = "1";
+      const t = row.querySelector(".ftitle");
+      row.addEventListener("mouseenter", () => { if (t) { t.style.color = "#b1343a"; t.style.transform = "translateX(18px)"; } });
+      row.addEventListener("mouseleave", () => { if (t) { t.style.color = ""; t.style.transform = "translateX(0)"; } });
+    });
+    scope.querySelectorAll("[data-tilt]:not([data-cbtilt])").forEach((tile) => {
+      tile.dataset.cbtilt = "1";
+      const imageLayer = tile.querySelector(".model-stage") || tile.querySelector(".ph");
+      const veil = document.createElement("span");
+      veil.className = "work-veil";
+      veil.setAttribute("aria-hidden", "true");
+      imageLayer.after(veil);
+      if (this._inlineGallery()) tile.setAttribute("aria-pressed", "false");
+    });
+    scope.querySelectorAll("[data-contact]:not([data-cbcontact])").forEach((a) => {
+      a.dataset.cbcontact = "1";
+      const v = a.querySelector(".cval");
+      a.addEventListener("mouseenter", () => { if (v) v.style.color = "#7fc4d2"; });
+      a.addEventListener("mouseleave", () => { if (v) v.style.color = ""; });
+    });
+    // A touch reveals the image in its card. Mouse clicks open the desktop lightbox.
+    scope.querySelectorAll(":is([data-lightbox-src],[data-lightbox-group]):not([data-cblb])").forEach((el) => {
+      el.dataset.cblb = "1";
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (el.hasAttribute("data-tilt") && (this._inlineGallery() || e.pointerType === "touch")) {
+          const active = el.getAttribute("aria-pressed") !== "true";
+          el.setAttribute("aria-pressed", String(active));
+          return;
+        }
+        this._openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxAlt || el.querySelector("img")?.alt, el.querySelector(".model-lineup"));
+      });
+    });
+    // lightbox close controls (bind once)
+    if (this.lightbox && !this.lightbox.dataset.cblbclose) {
+      this.lightbox.dataset.cblbclose = "1";
+      const closeBtn = this.lightbox.querySelector("[data-lightbox-close]");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", this._closeLightbox);
+        closeBtn.addEventListener("mouseenter", () => { closeBtn.style.borderColor = "#b1343a"; closeBtn.style.background = "rgba(177,52,58,.15)"; });
+        closeBtn.addEventListener("mouseleave", () => { closeBtn.style.borderColor = "#3a3542"; closeBtn.style.background = "transparent"; });
+      }
+      this.lightbox.addEventListener("click", (e) => { if (e.target === this.lightbox) this._closeLightbox(); });
+    }
+  };
+
+  _inlineGallery = () => window.matchMedia("(max-width:700px), (hover:none)").matches;
+
+  _openLightbox = (src, alt, lineup) => {
+    if (!this.lightbox || (!src && !lineup)) return;
+    const img = this.lightbox.querySelector("[data-lightbox-img]");
+    const group = this.lightbox.querySelector("[data-lightbox-lineup]");
+    group.hidden = !lineup;
+    img.hidden = Boolean(lineup);
+    if (lineup) {
+      const copy = lineup.cloneNode(true);
+      copy.style.removeProperty("transform");
+      group.replaceChildren(copy);
+    } else {
+      img.src = src;
+      img.alt = alt || "";
+    }
+    this.lightbox.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  };
+  _closeLightbox = () => {
+    if (!this.lightbox) return;
+    this.lightbox.style.display = "none";
+    if (!this._contactOpen) document.body.style.overflow = "";
+  };
+
+  _setActiveNav = () => {
+    const scope = this.root; if (!scope) return;
+    scope.querySelectorAll("[data-nav]").forEach((a) => {
+      const on = a.dataset.nav === this.state.page ||
+        (a.dataset.nav === "commission" && this.state.page.startsWith("commission-"));
+      a.style.opacity = on ? "1" : "0.55";
+      a.style.color = on ? "#ffffff" : "";
+      a.setAttribute("aria-current", on ? "page" : "false");
+    });
+  };
+
+  componentDidMount() {
+    // reveal
+    this._sweep();
+    window.addEventListener("scroll", this._sweep, { passive: true });
+    window.addEventListener("resize", this._sweep, { passive: true });
+    setTimeout(this._sweep, 80);
+
+    // wheel-driven contact reveal
+    window.addEventListener("touchstart", this._startSwipe, { passive: true });
+    window.addEventListener("touchmove", this._moveSwipe, { passive: false });
+    window.addEventListener("touchend", this._endSwipe, { passive: true });
+    window.addEventListener("touchcancel", this._cancelSwipe, { passive: true });
+    window.addEventListener("click", this._cueClick, { passive: true });
+    window.addEventListener("wheel", this._onWheel, { passive: false });
+
+    // Esc closes the lightbox
+    this._onKey = (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.closest(".services-wheel,.contact-wheel")) { e.preventDefault(); this._cueClick(e); return; }
+      if (e.key !== "Escape") return;
+      if (this._contactOpen) this._closeContact();
+      else this._closeLightbox();
+    };
+    window.addEventListener("keydown", this._onKey);
+
+    // custom cursor follow
+    const cur = this.cursor;
+    if (cur && window.matchMedia("(pointer:fine)").matches) {
+      let cx = window.innerWidth / 2, cy = window.innerHeight / 2, tx = cx, ty = cy;
+      window.addEventListener("mousemove", (ev) => { tx = ev.clientX; ty = ev.clientY; });
+      const tick = () => { cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14; cur.style.transform = `translate(${cx - 40}px, ${cy - 80}px)`; this._raf = requestAnimationFrame(tick); };
+      tick();
+    }
+
+    // sc-if mounts page subtrees asynchronously (after componentDidUpdate),
+    // so watch the wrapper and sweep/bind whenever new nodes arrive.
+    if (this.pageWrap && window.MutationObserver) {
+      this._mo = new MutationObserver(() => { this._pump(); this._bind(); this._setActiveNav(); });
+      this._mo.observe(this.pageWrap, { childList: true, subtree: true });
+    }
+
+    this._bind();
+    this._setActiveNav();
+  }
+
+  componentDidUpdate() {
+    if (this._prevPage !== this.state.page) {
+      this._prevPage = this.state.page;
+      this._closeContact(true);
+      // restore transition after instant close
+      requestAnimationFrame(() => { if (this.pageWrap) this.pageWrap.style.transition = ""; });
+      window.scrollTo(0, 0);
+      this._pump();
+    }
+    this._bind();
+    this._setActiveNav();
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    window.removeEventListener("scroll", this._sweep);
+    window.removeEventListener("resize", this._sweep);
+    window.removeEventListener("touchstart", this._startSwipe, { passive: true });
+    window.removeEventListener("touchmove", this._moveSwipe, { passive: false });
+    window.removeEventListener("touchend", this._endSwipe, { passive: true });
+    window.removeEventListener("touchcancel", this._cancelSwipe, { passive: true });
+    window.removeEventListener("click", this._cueClick, { passive: true });
+    window.removeEventListener("wheel", this._onWheel);
+    window.removeEventListener("keydown", this._onKey);
+    this._mo?.disconnect();
+    document.body.style.overflow = "";
+  }
+}
+</script>
+</body>
+</html>
